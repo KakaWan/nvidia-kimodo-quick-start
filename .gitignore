@@ -1,5 +1,6 @@
-# Local isolated Python environment
+# Local isolated Python environment & optional external repos
 env/
+SOMA-X/
 
 # Downloaded models, caches, and user outputs
 checkpoints/*

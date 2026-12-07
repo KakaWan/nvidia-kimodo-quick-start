@@ -99,6 +99,7 @@ def repair_env() -> int:
     print("\n" + "=" * 64)
     print("  正在修复 / 更新独立 Python 3.11 虚拟环境（国内镜像）")
     print("=" * 64)
+    soma_target = ["-e", str(ROOT / "SOMA-X")] if (ROOT / "SOMA-X" / "pyproject.toml").exists() else ["py-soma-x @ git+https://github.com/NVlabs/SOMA-X.git"]
     cmds = [
         [
             str(PY),
@@ -108,9 +109,16 @@ def repair_env() -> int:
             "-e",
             str(ROOT / "kimodo-viser"),
             "-e",
-            str(ROOT / "SOMA-X"),
-            "-e",
             str(ROOT / "kimodo"),
+            "-i",
+            "https://pypi.tuna.tsinghua.edu.cn/simple",
+        ],
+        [
+            str(PY),
+            "-m",
+            "pip",
+            "install",
+            *soma_target,
             "-i",
             "https://pypi.tuna.tsinghua.edu.cn/simple",
         ],

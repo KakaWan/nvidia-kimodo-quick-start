@@ -58,11 +58,19 @@ if not exist "%PY%" (
         set "SKIP_MOTION_CORRECTION_IN_SETUP=1"
     )
 
-    "%PY%" -m pip install -e "%ROOT%\kimodo-viser" -e "%ROOT%\SOMA-X" -e "%ROOT%\kimodo" -i https://pypi.tuna.tsinghua.edu.cn/simple
+    set "SOMA_PKG=py-soma-x @ git+https://github.com/NVlabs/SOMA-X.git"
+    if exist "%ROOT%\SOMA-X\pyproject.toml" set "SOMA_PKG=-e %ROOT%\SOMA-X"
+
+    "%PY%" -m pip install -e "%ROOT%\kimodo-viser" -e "%ROOT%\kimodo" -i https://pypi.tuna.tsinghua.edu.cn/simple
     if errorlevel 1 (
         echo [Note] Retrying without C++ MotionCorrection extension...
         set "SKIP_MOTION_CORRECTION_IN_SETUP=1"
-        "%PY%" -m pip install -e "%ROOT%\kimodo-viser" -e "%ROOT%\SOMA-X" -e "%ROOT%\kimodo" -i https://pypi.tuna.tsinghua.edu.cn/simple
+        "%PY%" -m pip install -e "%ROOT%\kimodo-viser" -e "%ROOT%\kimodo" -i https://pypi.tuna.tsinghua.edu.cn/simple
+    )
+    if exist "%ROOT%\SOMA-X\pyproject.toml" (
+        "%PY%" -m pip install -e "%ROOT%\SOMA-X" -i https://pypi.tuna.tsinghua.edu.cn/simple
+    ) else (
+        "%PY%" -m pip install "py-soma-x @ git+https://github.com/NVlabs/SOMA-X.git" -i https://pypi.tuna.tsinghua.edu.cn/simple
     )
     "%PY%" -m pip install -U modelscope -i https://pypi.tuna.tsinghua.edu.cn/simple
     if errorlevel 1 (
