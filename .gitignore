@@ -1,0 +1,27 @@
+# Local isolated Python environment
+env/
+
+# Downloaded models, caches, and user outputs
+checkpoints/*
+!checkpoints/.gitkeep
+text_encoders/*
+!text_encoders/.gitkeep
+hf_cache/*
+!hf_cache/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Python / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.part
+*.lock
+
+# Node / temporary files
+node_modules/
+.nodeenv/
+.DS_Store
+Thumbs.db

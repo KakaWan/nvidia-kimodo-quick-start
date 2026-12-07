@@ -1,0 +1,58 @@
+{
+  "_comment": "NVIDIA Kimodo 模型与镜像源配置文件。下载时按列表顺序轮流尝试（优先国内镜像，失败自动回退官方源）。",
+  "hf_endpoints": [
+    "https://hf-mirror.com",
+    "https://huggingface.co"
+  ],
+  "hf_token": "",
+  "download_threads": 12,
+  "llama_text_encoder": {
+    "local_dir": "Meta-Llama-3-8B-Instruct",
+    "ignore_patterns": [
+      "original/*",
+      "*.pth"
+    ],
+    "sources": [
+      {
+        "type": "modelscope",
+        "repo_id": "LLM-Research/Meta-Llama-3-8B-Instruct",
+        "note": "优先：魔搭社区国内镜像（免登录、免 Token）"
+      },
+      {
+        "type": "huggingface",
+        "repo_id": "meta-llama/Meta-Llama-3-8B-Instruct",
+        "note": "备用：依次尝试 hf_endpoints 中的镜像与官方源（若需权限请填写上方 hf_token）"
+      }
+    ]
+  },
+  "kimodo_models": [
+    {
+      "repo_id": "nvidia/Kimodo-SOMA-RP-v1.2",
+      "folder_name": "Kimodo-SOMA-RP-v1.2",
+      "enabled": true,
+      "note": "最新最强 SOMA 人体动作模型（默认推荐）"
+    },
+    {
+      "repo_id": "nvidia/Kimodo-SOMA-RP-ArdyRep-v1.2",
+      "folder_name": "Kimodo-SOMA-RP-ArdyRep-v1.2",
+      "enabled": true,
+      "note": "v1.2 ARDY 根节点表示人体模型"
+    },
+    {
+      "repo_id": "nvidia/Kimodo-G1-RP-v1",
+      "folder_name": "Kimodo-G1-RP-v1",
+      "enabled": true,
+      "note": "宇树 Unitree G1 人形机器人模型"
+    }
+  ],
+  "text_encoder_adapters": [
+    {
+      "repo_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp",
+      "note": "LLM2Vec 双向注意力 LoRA 适配器"
+    },
+    {
+      "repo_id": "McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised",
+      "note": "LLM2Vec 监督微调 LoRA 适配器"
+    }
+  ]
+}
