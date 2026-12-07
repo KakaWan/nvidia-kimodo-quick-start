@@ -8,7 +8,7 @@
 
 | 组件 | 仓库 | 同步版本 / Commit | 日期 |
 | :--- | :--- | :--- | :--- |
-| Kimodo | [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo) | `v1.0.0` (`e1c219c`，支持 v1.2 模型) | 2026-10-15 |
+| Kimodo | [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo) | `v1.2.0` (`e1c219c`，支持 v1.2 模型) | 2026-10-15 |
 | Kimodo-Viser | [nv-tlabs/kimodo-viser](https://github.com/nv-tlabs/kimodo-viser) | `v1.0.16` (`7c82ad8`) | 2026-07-06 |
 | SOMA-X | [NVlabs/SOMA-X](https://github.com/NVlabs/SOMA-X) | `v0.3.6` (`01ab5b5`) | 2026-11-06 |
 
