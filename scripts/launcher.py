@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ENV_DIR = ROOT / "env"
-PY = ENV_DIR / "python.exe"
+PY = ENV_DIR / "python.exe" if (ENV_DIR / "python.exe").exists() else ENV_DIR / "Scripts" / "python.exe"
 CHECKPOINT_DIR = ROOT / "checkpoints"
 TEXT_ENCODERS_DIR = ROOT / "text_encoders"
 HF_CACHE_DIR = ROOT / "hf_cache"

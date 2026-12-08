@@ -8,7 +8,7 @@
 
 | 组件 | 仓库 | 同步版本 / Commit | 日期 |
 | :--- | :--- | :--- | :--- |
-| Kimodo | [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo) | `v1.2.0` (`e1c219c`，支持 v1.2 模型) | 2026-10-15 |
+| Kimodo | [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo) | `v1.0.0` (`e1c219c`，支持 v1.2 模型) | 2026-10-15 |
 | Kimodo-Viser | [nv-tlabs/kimodo-viser](https://github.com/nv-tlabs/kimodo-viser) | `v1.0.16` (`7c82ad8`) | 2026-07-06 |
 | SOMA-X | [NVlabs/SOMA-X](https://github.com/NVlabs/SOMA-X) | `v0.3.6` (`01ab5b5`) | 2026-11-06 |
 
@@ -16,7 +16,7 @@
 
 ## 相比官方仓库的改动
 
-- **独立虚拟环境**：脚本会在当前目录 `env/` 下创建隔离的 Python 3.11 环境，不改动系统 Python 或 Conda base。
+- **独立虚拟环境（免装 Python）**：会在当前目录 `env/` 下创建隔离的 Python 3.11 环境（优先用本机 Conda 或 Python 3.10–3.12；若本机没装 Python 或版本不兼容，会自动在 `.tools/` 下拉取便携 `uv` + Python 3.11），不改动系统环境。
 - **多镜像轮询下载**：模型地址统一放在 `models_config.json`，优先走魔搭社区与 `hf-mirror.com`，失败自动切回官方源；遇到需要权限的仓库会提示填写 `hf_token`。
 - **低显存模式选项**：启动时默认把 Llama-3 文本编码器放到 CPU（显存占用 `< 3GB`，8GB 显卡可跑），18GB 以上显存可在启动步骤中选全 GPU 模式。
 - **预构建前端**：已包含编译好的 `kimodo-viser` 网页静态文件，不需要本机装 Node.js；修复了 Windows 下 `npm.cmd` 调用问题。
@@ -24,7 +24,7 @@
 
 ## 使用方法
 
-前置条件：Windows 10/11、NVIDIA 显卡（6GB+ 显存）、已安装 Python 3.10+ 或 Conda、预留约 25GB 磁盘空间。
+前置条件：Windows 10/11、NVIDIA 显卡（6GB+ 显存）、预留约 25GB 磁盘空间（无需提前安装 Python 或 Conda，缺失时会自动下载便携版）。
 
 1. 下载本仓库到本地目录。
 2. 双击 `StartServer.bat`，按提示依次确认：

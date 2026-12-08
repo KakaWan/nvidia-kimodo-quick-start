@@ -8,7 +8,7 @@ Windows local deployment package for [NVIDIA Kimodo](https://github.com/nv-tlabs
 
 | Component | Repository | Synced Version / Commit | Date |
 | :--- | :--- | :--- | :--- |
-| Kimodo | [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo) | `v1.2.0` (`e1c219c`, v1.2 models) | 2026-10-15 |
+| Kimodo | [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo) | `v1.0.0` (`e1c219c`, v1.2 models) | 2026-10-15 |
 | Kimodo-Viser | [nv-tlabs/kimodo-viser](https://github.com/nv-tlabs/kimodo-viser) | `v1.0.16` (`7c82ad8`) | 2026-07-06 |
 | SOMA-X | [NVlabs/SOMA-X](https://github.com/NVlabs/SOMA-X) | `v0.3.6` (`01ab5b5`) | 2026-11-06 |
 
@@ -16,7 +16,7 @@ Default models configured in `models_config.json`: `Kimodo-SOMA-RP-v1.2`, `Kimod
 
 ## Changes from Upstream
 
-- **Isolated virtual environment**: Creates a self-contained Python 3.11 environment in `./env` without touching your system Python or base Conda environment.
+- **Isolated virtual environment (no Python required)**: Creates a self-contained Python 3.11 environment in `./env` (uses Conda or local Python 3.10–3.12 if present, otherwise auto-bootstraps portable `uv` + Python 3.11 inside `./.tools` without touching your system).
 - **Multi-mirror download with fallback**: Model sources are defined in `models_config.json`. Tries mirrors first (ModelScope / `hf-mirror.com`) and falls back to official Hugging Face endpoints automatically; prompts you to set `hf_token` if a gated repo returns `401/403`.
 - **Low-VRAM mode option**: Defaults to running the Llama-3 text encoder on CPU (`< 3 GB` VRAM, usable on 8 GB GPUs). Cards with `>= 18 GB` VRAM can switch to full GPU mode during startup.
 - **Prebuilt Viser frontend**: Ships with the compiled `kimodo-viser` web build (no Node.js required) and fixes the Windows `npm.cmd` autobuild issue.
@@ -24,7 +24,7 @@ Default models configured in `models_config.json`: `Kimodo-SOMA-RP-v1.2`, `Kimod
 
 ## Usage
 
-Requirements: Windows 10/11, NVIDIA GPU (6 GB+ VRAM), Python 3.10+ or Conda, ~25 GB free disk space.
+Requirements: Windows 10/11, NVIDIA GPU (6 GB+ VRAM), ~25 GB free disk space (Python/Conda optional; auto-bootstrapped if missing).
 
 1. Download or clone this repository.
 2. Double-click `StartServer.bat` and follow the 4-step prompt:

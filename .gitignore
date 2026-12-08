@@ -1,5 +1,6 @@
-# Local isolated Python environment & optional external repos
+# Local isolated Python environment & portable tools
 env/
+.tools/
 SOMA-X/
 
 # Downloaded models, caches, and user outputs
